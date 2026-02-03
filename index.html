@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>My Valentine ❤️</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <!-- Confetti library -->
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
+
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      background: linear-gradient(135deg, #ffd6e7, #ffeef6);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-family: 'Segoe UI', sans-serif;
+      overflow: hidden;
+    }
+
+    .card {
+      background: white;
+      padding: 30px 25px;
+      border-radius: 20px;
+      text-align: center;
+      width: 90%;
+      max-width: 420px;
+      box-shadow: 0 15px 40px rgba(0,0,0,0.2);
+    }
+
+    h1 {
+      font-size: 26px;
+      margin-bottom: 10px;
+    }
+
+    .gif {
+      width: 220px;
+      margin: 15px auto;
+    }
+
+    .buttons {
+      position: relative;
+      height: 120px;
+      margin-top: 20px;
+    }
+
+    button {
+      position: absolute;
+      padding: 14px 26px;
+      border: none;
+      border-radius: 30px;
+      font-size: 18px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: transform 0.15s;
+    }
+
+    #yesBtn {
+      background: #ff4d7d;
+      color: white;
+      left: 20%;
+    }
+
+    #noBtn {
+      background: #e5e5e5;
+      color: #333;
+      left: 60%;
+    }
+
+    #message {
+      margin-top: 15px;
+      font-size: 14px;
+      color: #666;
+      min-height: 20px;
+    }
+
+    #result {
+      display: none;
+    }
+  </style>
+</head>
+
+<body>
+
+<!-- MAIN CARD -->
+<div class="card" id="main">
+  <h1>Anjali will you be my Valentine this year? 💖</h1>
+
+  <img class="gif"
+    src="https://media.giphy.com/media/l0MYt5jPR6QX5pnqM/giphy.gif"
+    alt="Love gif">
+
+  <div class="buttons" id="zone">
+    <button id="yesBtn">YES</button>
+    <button id="noBtn">NO</button>
+  </div>
+
+  <div id="message">Try clicking NO 😈</div>
+</div>
+
+<!-- RESULT CARD -->
+<div class="card" id="result">
+  <h1>YAY!!! 🥰💍</h1>
+  <img class="gif"
+    src="https://media.giphy.com/media/26ufdipQqU2lhNA4g/giphy.gif"
+    alt="Celebration gif">
+  <h2>I love you forever ❤️</h2>
+</div>
+
+<script>
+  const yesBtn = document.getElementById("yesBtn");
+  const noBtn = document.getElementById("noBtn");
+  const zone = document.getElementById("zone");
+  const message = document.getElementById("message");
+  const main = document.getElementById("main");
+  const result = document.getElementById("result");
+
+  const messages = [
+    "Are you sure? 🥺",
+    "Think again 😢",
+    "Don't break my heart 💔",
+    "But I love you 😭",
+    "Please say yes 🥹",
+    "This is emotional blackmail now 😈",
+    "You cannot escape 😏"
+  ];
+
+  let count = 0;
+  let yesScale = 1;
+
+  function moveNoButton() {
+    const z = zone.getBoundingClientRect();
+    const b = noBtn.getBoundingClientRect();
+
+    const maxX = z.width - b.width;
+    const maxY = z.height - b.height;
+
+    noBtn.style.left = Math.random() * maxX + "px";
+    noBtn.style.top = Math.random() * maxY + "px";
+
+    message.textContent = messages[count % messages.length];
+    count++;
+
+    yesScale += 0.15;
+    yesBtn.style.transform = `scale(${yesScale})`;
+
+    if (count >= 7) {
+      yesBtn.click();
+    }
+  }
+
+  noBtn.addEventListener("mouseenter", moveNoButton);
+  noBtn.addEventListener("click", moveNoButton);
+
+  yesBtn.addEventListener("click", () => {
+    main.style.display = "none";
+    result.style.display = "block";
+    confetti();
+    confetti();
+    confetti();
+  });
+</script>
+
+</body>
+</html>
